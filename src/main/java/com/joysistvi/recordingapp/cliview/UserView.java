@@ -232,21 +232,14 @@ public class UserView {
         }
 
         String username = promptOptionalString("Username", existingUser.getUsername());
+        String email = promptOptionalString("Email", existingUser.getRole());
         String role = promptOptionalString("Role (ADMIN/USER)", existingUser.getRole());
 
-        // Hindi ipapakita ang actual password sa prompt para clean at safe:
         System.out.print("Password (Enter to keep current): ");
         String rawPassword = scanner.nextLine().trim();
         String password = rawPassword.isEmpty() ? existingUser.getPassword() : rawPassword;
 
-        // Kung individual parameters ang tinatanggap ng userService.updateUser mo:
         userService.updateUser(id, username, password);
-
-        // O kung User object ang tinatanggap ng userService.updateUser mo:
-        // existingUser.setUsername(username);
-        // existingUser.setPassword(password);
-        // existingUser.setRole(role);
-        // userService.updateUser(existingUser);
 
         System.out.println("User updated successfully.");
     }
