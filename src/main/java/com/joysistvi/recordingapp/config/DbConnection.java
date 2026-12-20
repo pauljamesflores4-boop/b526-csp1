@@ -13,7 +13,4 @@ public class DbConnection {
     public Connection connect() throws SQLException {
         return DriverManager.getConnection(URL, USERNAME, PASSWORD);
     }
-
-
-
 }

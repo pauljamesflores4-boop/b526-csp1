@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>org.example</groupId>
-    <artifactId>RecordingStudioApplication</artifactId>
+    <artifactId>b526-csp1-template</artifactId>
     <version>1.0-SNAPSHOT</version>
 
     <properties>
@@ -15,6 +15,7 @@
     </properties>
 
     <dependencies>
+        <!-- MySQL JDBC Connector Dependency -->
         <dependency>
             <groupId>com.mysql</groupId>
             <artifactId>mysql-connector-j</artifactId>
@@ -22,12 +23,12 @@
             <scope>compile</scope>
         </dependency>
 
+        <!--   BCrypt Dependency   -->
         <dependency>
             <groupId>org.mindrot</groupId>
             <artifactId>jbcrypt</artifactId>
             <version>0.4</version>
         </dependency>
     </dependencies>
-
 
 </project>
