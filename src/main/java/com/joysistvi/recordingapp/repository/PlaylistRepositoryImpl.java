@@ -3,6 +3,7 @@ package com.joysistvi.recordingapp.repository;
 
 import com.joysistvi.recordingapp.config.DbConnection;
 import com.joysistvi.recordingapp.model.Playlist;
+import com.joysistvi.recordingapp.model.Song;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -153,6 +154,7 @@ public class PlaylistRepositoryImpl implements PlaylistRepository {
         }
     }
 
+
     @Override
     public List<Playlist> searchByName(String keyword) {
         List<Playlist> playlists = new ArrayList<>();
@@ -177,6 +179,36 @@ public class PlaylistRepositoryImpl implements PlaylistRepository {
         }
 
         return playlists;
+    }
+
+    @Override
+    public List<Song> findSongByPlaylistId(int playlistId) {
+        return List.of();
+    }
+
+    @Override
+    public List<Playlist> findByUserId(int userId) {
+        return List.of();
+    }
+
+    @Override
+    public boolean addSongToPlaylist(int playlist, int songId) {
+        return false;
+    }
+
+    @Override
+    public boolean removeSongsFromPlaylist(int playlistId, int songId) {
+        return false;
+    }
+
+    @Override
+    public List<Song> findSongsByPlaylistId(int playlistId) {
+        return List.of();
+    }
+
+    @Override
+    public Playlist findById(int id) {
+        return null;
     }
 
     private Playlist mapResultSet(ResultSet resultSet) throws SQLException {

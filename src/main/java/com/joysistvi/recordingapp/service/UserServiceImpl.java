@@ -42,6 +42,8 @@ public class UserServiceImpl implements UserService {
         return userRepository.save(user);
     }
 
+
+
     @Override
     public boolean updateUser(int id, String username, String email) {
         if (id <= 0) {
@@ -104,9 +106,17 @@ public class UserServiceImpl implements UserService {
             return null;
         }
 
-        if (BCrypt.checkpw(rawPassword, existing.getPassword())) {
+        String storedPassword = existing.getPassword();
+
+        if (!storedPassword.matches("^\\$2[aby]\\$\\d{2}\\$.{53}$")) {
+            System.out.println("Login Error: Invalid password format in database.");
+            return null;
+        }
+
+        if (BCrypt.checkpw(rawPassword, storedPassword)) {
             return existing;
         }
+        System.out.println("Invalid username or password.");
         return null;
     }
 

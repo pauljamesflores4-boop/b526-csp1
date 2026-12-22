@@ -50,10 +50,9 @@ public class App {
         UserService userService = new UserServiceImpl(userRepository);
         UserView userView = new UserView(userService, scanner);
 
-        DbConnection dbConnection = new DbConnection();
-        PlaylistRepository playlistRepository = new PlaylistRepositoryImpl(dbConnection);
+        PlaylistRepository playlistRepository = new PlaylistRepositoryImpl(db);
         PlaylistService playlistService = new PlaylistServiceImpl(playlistRepository);
-        PlaylistView playlistView = new PlaylistView(playlistService, scanner);
+        PlaylistView playlistView = new PlaylistView(playlistService, songService, scanner);
 
         App app = new App(scanner, userView, artistView, albumView, songView, playlistView);
         app.run();
@@ -107,12 +106,11 @@ public class App {
                 }
                 case 3 -> {
                     clearScreen();
+                    playlistView.handleUserMenu(currentUser.getId());
                 }
                 case 4 -> {
                     clearScreen();
-                }
-                case 5 -> {
-                    clearScreen();
+                    playlistView.handleManageSongsInPlaylist(currentUser.getId());
                 }
                 case 0 -> {
                     clearScreen();
@@ -133,8 +131,7 @@ public class App {
         System.out.println("1. Songs Management");
         System.out.println("2. Artists Management");
         System.out.println("3. Albums Management");
-        System.out.println("4. Playlist Management");
-        System.out.println("5. Users Management");
+        System.out.println("4. Users Management");
         System.out.println("0. Back");
 
         int choice = promptForInt("Choice: " );
@@ -154,13 +151,15 @@ public class App {
             }
             case 4 -> {
                 clearScreen();
-                playlistView.handleMenu();
-            }
-            case 5 -> {
-                clearScreen();
                 userView.handleMenu();
             }
-            case 0 -> { return; }
+            case 0 -> {
+                return;
+            }
+            default -> {
+                System.out.println("Invalid choice. Please try again.");
+                pressEnterToContinue();
+            }
         }
     }
 
@@ -223,7 +222,7 @@ public class App {
                     userView.promptCreateUser();
                     pressEnterToContinue();
                     break;
-                case 0:
+                case 3:
                     return null;
                 default:
                     System.out.println("Invalid option. Please try again.");
@@ -239,7 +238,6 @@ public class App {
         System.out.print("\nPress Enter to continue...");
         scanner.nextLine();
     }
-
 
     private int promptForInt(String promptMessage) {
         while (true) {

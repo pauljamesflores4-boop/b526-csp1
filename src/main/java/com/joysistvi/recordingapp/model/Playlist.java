@@ -1,4 +1,3 @@
-
 package com.joysistvi.recordingapp.model;
 
 public class Playlist {
@@ -8,11 +7,9 @@ public class Playlist {
     private int userId;
     private boolean archived;
 
-    // Default constructor
     public Playlist() {
     }
 
-    // Constructor with all fields
     public Playlist(int id, String name, int userId, boolean archived) {
         this.id = id;
         this.name = name;
@@ -20,14 +17,17 @@ public class Playlist {
         this.archived = archived;
     }
 
-    // Constructor for creating a new playlist
+    public Playlist(String name, int userId, int id) {
+        this.name = name;
+        this.userId = userId;
+        this.id = id;
+    }
+
     public Playlist(String name, int userId) {
         this.name = name;
         this.userId = userId;
-        this.archived = false;
     }
 
-    // Getters and Setters
     public int getId() {
         return id;
     }

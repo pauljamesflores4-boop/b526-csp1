@@ -92,7 +92,7 @@ public class UserRepositoryImpl implements UserRepository {
 
     @Override
     public boolean save(User user) {
-        String query = "INSERT INTO users (username, password, email, role) VALUES (?, ?, ?, ?)";
+        String query = "INSERT INTO users (username, password, email, role, is_archived) VALUES (?, ?, ?, ?, 0)";
 
         try (Connection conn = dbConnection.connect();
              PreparedStatement prep = conn.prepareStatement(query)) {
@@ -101,7 +101,10 @@ public class UserRepositoryImpl implements UserRepository {
             prep.setString(2, user.getPassword());
             prep.setString(3, user.getEmail());
             prep.setString(4, user.getRole());
+
+
             return prep.executeUpdate() > 0;
+
         } catch (SQLException e) {
             System.out.println("Repository Error (save): " + e.getMessage());
             return false;

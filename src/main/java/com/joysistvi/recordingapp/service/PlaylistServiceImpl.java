@@ -1,13 +1,14 @@
-
 package com.joysistvi.recordingapp.service;
 
 import com.joysistvi.recordingapp.model.Playlist;
+import com.joysistvi.recordingapp.model.Song;
 import com.joysistvi.recordingapp.repository.PlaylistRepository;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class PlaylistServiceImpl implements PlaylistService {
-
     private final PlaylistRepository playlistRepository;
 
     public PlaylistServiceImpl(PlaylistRepository playlistRepository) {
@@ -25,87 +26,146 @@ public class PlaylistServiceImpl implements PlaylistService {
     }
 
     @Override
+    public Playlist findById(int id) {
+        if (id <= 0) {
+            return null;
+        }
+        return playlistRepository.findById(id);
+    }
+
+    @Override
     public boolean createPlaylist(String name, int userId) {
-
-        if (name == null || name.trim().isEmpty()) {
-            System.out.println("Playlist name cannot be empty.");
+        if (!isValidName(name) || !isValidUserId(userId)) {
             return false;
         }
-
-        if (userId <= 0) {
-            System.out.println("Invalid user ID.");
-            return false;
-        }
-
-        Playlist playlist = new Playlist(name.trim(), userId);
-
-        return playlistRepository.save(playlist);
+        return playlistRepository.save(new Playlist(name.trim(), userId));
     }
 
     @Override
     public boolean updatePlaylist(int id, String name, int userId) {
-
         if (id <= 0) {
-            System.out.println("Invalid playlist ID.");
+            System.out.println("Validation Error: Playlist ID must be greater than 0.");
             return false;
         }
-
-        if (name == null || name.trim().isEmpty()) {
-            System.out.println("Playlist name cannot be empty.");
+        if (!isValidName(name) || !isValidUserId(userId)) {
             return false;
         }
-
-        if (userId <= 0) {
-            System.out.println("Invalid user ID.");
-            return false;
-        }
-
-        Playlist playlist = new Playlist(id, name.trim(), userId, false);
-
-        return playlistRepository.update(playlist);
+        return playlistRepository.update(new Playlist(id, name.trim(), userId, false));
     }
 
     @Override
     public boolean deletePlaylist(int id) {
-
-        if (id <= 0) {
-            System.out.println("Invalid playlist ID.");
+        if (!isValidPlaylistId(id)) {
             return false;
         }
-
         return playlistRepository.deleteById(id);
     }
 
     @Override
     public boolean archivePlaylist(int id) {
-
-        if (id <= 0) {
-            System.out.println("Invalid playlist ID.");
+        if (!isValidPlaylistId(id)) {
             return false;
         }
-
         return playlistRepository.archiveById(id);
     }
 
     @Override
     public boolean restorePlaylist(int id) {
-
-        if (id <= 0) {
-            System.out.println("Invalid playlist ID.");
+        if (!isValidPlaylistId(id)) {
             return false;
         }
-
         return playlistRepository.restoreById(id);
     }
 
     @Override
     public List<Playlist> searchPlaylists(String keyword) {
-
         if (keyword == null || keyword.trim().isEmpty()) {
-            System.out.println("Search keyword cannot be empty.");
-            return List.of();
+            System.out.println("Validation Error: Search keyword cannot be blank.");
+            return new ArrayList<>();
+        }
+        return playlistRepository.searchByName(keyword.trim());
+    }
+
+    private boolean isValidName(String name) {
+        if (name == null || name.trim().isEmpty()) {
+            System.out.println("Validation Error: Playlist name cannot be blank.");
+            return false;
+        }
+        if (name.trim().length() > 100) {
+            System.out.println("Validation Error: Playlist name cannot exceed 100 characters.");
+            return false;
+        }
+        return true;
+    }
+
+    private boolean isValidUserId(int userId) {
+        if (userId <= 0) {
+            System.out.println("Validation Error: User ID must be greater than 0.");
+            return false;
+        }
+        return true;
+    }
+
+    private boolean isValidPlaylistId(int id) {
+        if (id <= 0) {
+            System.out.println("Validation Error: Playlist ID must be greater than 0.");
+            return false;
+        }
+        return true;
+    }
+
+    // Additional Methods
+    // Use findByUserId
+    @Override
+    public List<Playlist> getPlaylistsByUser(int userId) {
+        if (userId <= 0) {
+            System.out.println("Validation Error: User ID must be positive.");
+            return Collections.emptyList(); // return empty list instead null
+        }
+        return playlistRepository.findByUserId(userId);
+    }
+
+
+    // Used findSongsByPlaylistId
+    @Override
+    public List<Song> getSongsInPlaylist(int playlistId) {
+        if (playlistId <= 0) {
+            System.out.println("Validation Error: Playlist ID must be positive.");
+            return new ArrayList<>();
         }
 
-        return playlistRepository.searchByName(keyword.trim());
+
+        List<Song> results = playlistRepository.findSongsByPlaylistId(playlistId);
+        if (results != null) {
+            return results;
+        } else {
+            return new ArrayList<>();
+        }
+    }
+
+    @Override
+    public boolean addSongToPlaylist(int playlistId, int songId) {
+        if (playlistId <= 0) {
+            System.out.println("Validation Error: Playlist ID must be positive.");
+            return false;
+        }
+        if (songId <= 0) {
+            System.out.println("Validation Error: Song ID must be positive.");
+            return false;
+        }
+        return playlistRepository.addSongToPlaylist(playlistId, songId);
+    }
+
+    @Override
+    public boolean removeSongFromPlaylist(int playlistId, int songId) {
+        if (playlistId <= 0) {
+            System.out.println("Validation Error: Playlist ID must be positive.");
+            return false;
+        }
+        if (songId <= 0) {
+            System.out.println("Validation Error: Song ID must be positive.");
+            return false;
+        }
+        return playlistRepository.removeSongsFromPlaylist(playlistId, songId);
     }
 }
